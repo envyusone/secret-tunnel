@@ -1,7 +1,8 @@
-/** Users can only this component if they are authorized by the API. */
+/** Users authorized by the API. */
 export default function Tunnel() {
   return (
     <section>
+      <h1>The Secret Tunnel</h1>
       <p>The tablet vibrates and a jadeite chime rings through the air.</p>
       <p>
         The earth beneath your feet trembles as the badgers slowly push the two

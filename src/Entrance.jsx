@@ -1,6 +1,16 @@
+import { useState } from "react";
+import { useAuth } from "./AuthContext";
+
 /** Users can enter their name to receive a token from the API. */
 export default function Entrance() {
-  // TODO: call signup when form is submitted
+  const [name, setName] = useState("");
+  const { signup } = useAuth();
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    // Sends the name to the AuthContext signup function
+    await signup(name);
+  };
 
   return (
     <>
@@ -15,12 +25,17 @@ export default function Entrance() {
         fixed on you. The one on the left opens its mouth, and with a deep,
         rumbling voice, it asks, "Who approaches? Speak your name."
       </p>
-      <form>
+      <form onSubmit={handleSubmit}>
         <label>
           Name
-          <input name="name" />
+          <input 
+            name="name" 
+            value={name} 
+            onChange={(e) => setName(e.target.value)} 
+            required 
+          />
         </label>
-        <button>Respond</button>
+        <button type="submit">Respond</button>
       </form>
     </>
   );
